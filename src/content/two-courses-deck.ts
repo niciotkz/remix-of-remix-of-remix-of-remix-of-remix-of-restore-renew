@@ -144,7 +144,7 @@ const ru: TwoCoursesDeck = {
   },
   stage2: {
     kicker: "Этап II",
-    title: "Proto AI Engineering: три года до продакшена",
+    title: "Proto AI Engineering: от прототипа до продакшена",
     lead: "Технологии, маркетинг, наука и стартап развивают один проект. За 3 года все вузовские дисциплины наслаиваются на него: не только теория, а живое применение знаний в своём продукте.",
     years: [
       { year: "1 год", text: "Python, инженерная практика, математика для ИИ и данные", focus: "Маркетинг: аудитория и позиционирование", disciplines: { title: "Вузовские дисциплины", items: ["Алгебра", "Физика", "Теория вероятностей", "Маркетинг"] } },
@@ -306,7 +306,7 @@ const kk: TwoCoursesDeck = {
   },
   stage2: {
     kicker: "II кезең",
-    title: "Proto AI Engineering: продакшенге дейін үш жыл",
+    title: "Proto AI Engineering: прототиптен продакшенге дейін",
     lead: "Технология, маркетинг, ғылым және стартап бір жобаны дамытады. 3 жылда университеттің барлық пәні осы жобаға кірігеді: тек теория емес, білімді өз өнімінде нақты қолдану.",
     years: [
       { year: "1 жыл", text: "Python, инженерлік тәжірибе, ЖИ үшін математика және деректер", focus: "Маркетинг: аудитория және позициялау", disciplines: { title: "Университет пәндері", items: ["Алгебра", "Физика", "Ықтималдық теориясы", "Маркетинг"] } },
@@ -468,7 +468,7 @@ const en: TwoCoursesDeck = {
   },
   stage2: {
     kicker: "Stage II",
-    title: "Proto AI Engineering: three years to production",
+    title: "Proto AI Engineering: from prototype to production",
     lead: "Technology, marketing, science and startup develop one project. Over 3 years, all university subjects build onto it: not just theory, but hands-on application of knowledge in your own product.",
     years: [
       { year: "Year 1", text: "Python, engineering practice, maths for AI and data", focus: "Marketing: audience and positioning", disciplines: { title: "University subjects", items: ["Algebra", "Physics", "Probability theory", "Marketing"] } },
@@ -630,7 +630,7 @@ const uz: TwoCoursesDeck = {
   },
   stage2: {
     kicker: "II bosqich",
-    title: "Proto AI Engineering: ishlab chiqarishgacha uch yil",
+    title: "Proto AI Engineering: prototipdan ishlab chiqarishgacha",
     lead: "Texnologiya, marketing, ilm-fan va startap bitta loyihani rivojlantiradi. 3 yil davomida barcha universitet fanlari unga qoʻshilib boradi: faqat nazariya emas, bilimni oʻz mahsulotida amalda qoʻllash.",
     years: [
       { year: "1-yil", text: "Python, muhandislik amaliyoti, SI uchun matematika va maʼlumotlar", focus: "Marketing: auditoriya va pozitsiyalash", disciplines: { title: "Universitet fanlari", items: ["Algebra", "Fizika", "Ehtimollik nazariyasi", "Marketing"] } },
@@ -792,7 +792,7 @@ const ky: TwoCoursesDeck = {
   },
   stage2: {
     kicker: "II баскыч",
-    title: "Proto AI Engineering: продакшенге чейин үч жыл",
+    title: "Proto AI Engineering: прототиптен продакшенге чейин",
     lead: "Технология, маркетинг, илим жана стартап бир долбоорду өнүктүрөт. 3 жылда университеттин бардык дисциплиналары ага катмарланып кошулат: теория гана эмес, билимди өз продуктусунда иш жүзүндө колдонуу.",
     years: [
       { year: "1-жыл", text: "Python, инженердик практика, ЖИ үчүн математика жана маалыматтар", focus: "Маркетинг: аудитория жана позициялоо", disciplines: { title: "Университет дисциплиналары", items: ["Алгебра", "Физика", "Ыктымалдуулук теориясы", "Маркетинг"] } },
