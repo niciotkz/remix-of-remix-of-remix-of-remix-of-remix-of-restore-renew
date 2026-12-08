@@ -43,7 +43,7 @@ const ru: TwoCoursesDeck = {
   },
   stage1: {
     kicker: "Этап I",
-    title: "Proto AI: агентная разработка",
+    title: "AI агентная разработка: от профессиональной проблемы до инновационного прототипа",
     lead: "Для студентов любой специальности: от проблемы в профессии до работающего прототипа.",
     facts: ["5 модулей", "36 часов", "любая специальность"],
     points: [
@@ -205,7 +205,7 @@ const kk: TwoCoursesDeck = {
   },
   stage1: {
     kicker: "I кезең",
-    title: "Proto AI: агенттік әзірлеу",
+    title: "AI агенттік әзірлеу: кәсіби мәселеден инновациялық прототипке дейін",
     lead: "Кез келген мамандық студенттеріне: кәсіптегі мәселеден жұмыс істейтін прототипке дейін.",
     facts: ["5 модуль", "36 сағат", "кез келген мамандық"],
     points: [
@@ -367,7 +367,7 @@ const en: TwoCoursesDeck = {
   },
   stage1: {
     kicker: "Stage I",
-    title: "Proto AI: agentic development",
+    title: "AI agentic development: from a professional problem to an innovative prototype",
     lead: "For students of any major: from a problem in their profession to a working prototype.",
     facts: ["5 modules", "36 hours", "any major"],
     points: [
@@ -529,7 +529,7 @@ const uz: TwoCoursesDeck = {
   },
   stage1: {
     kicker: "I bosqich",
-    title: "Proto AI: agentli ishlab chiqish",
+    title: "AI agentli ishlab chiqish: kasbiy muammodan innovatsion prototipgacha",
     lead: "Har qanday mutaxassislik talabalari uchun: kasbdagi muammodan ishlaydigan prototipgacha.",
     facts: ["5 modul", "36 soat", "har qanday mutaxassislik"],
     points: [
@@ -691,7 +691,7 @@ const ky: TwoCoursesDeck = {
   },
   stage1: {
     kicker: "I баскыч",
-    title: "Proto AI: агенттик иштеп чыгуу",
+    title: "AI агенттик иштеп чыгуу: кесиптик көйгөйдөн инновациялык прототипке чейин",
     lead: "Каалаган адистиктин студенттери үчүн: кесиптеги көйгөйдөн иштеген прототипке чейин.",
     facts: ["5 модуль", "36 саат", "каалаган адистик"],
     points: [
