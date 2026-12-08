@@ -4,6 +4,12 @@ State checked on 2026-12-08, right after the remix: 19 test files and 240 tests 
 serves (HTTP 200), demo sign-in works for a student and for a teacher, and a lesson opens with all its
 tabs and no console errors. The copy is intact.
 
+Re-checked in a browser the same day: the landing page and `/presentation` (all six slides) show no
+broken pictures and no console errors; a one-click demo student login lands on `/dashboard`;
+`/lesson/m1-l1` opens with all seven tabs and its quiz tab loads. `/presentation` slide 4 is a
+three-column text matrix by design — it has no picture and needs none, so the open item below is
+about the merged slide the user meant to supply an image for, not a broken page.
+
 ## Open
 
 - [x] Add a landing Roadmap link and a VS Code-style workspace: prototype input, universal three-year/six-semester discipline layers adapted to the project and audience, teacher-agent example, task details, session-only marks and Markdown export. Browser-based template generation (no AI calls); verified custom input → six semesters → mark → export, search and navigation at 320/390/728/1440px; all 254 tests pass.
