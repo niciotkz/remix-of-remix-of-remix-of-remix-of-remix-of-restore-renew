@@ -30,6 +30,9 @@ about the merged slide the user meant to supply an image for, not a broken page.
       «Весь путь» step «3 года инженерии» and the cover's «Этап II · 3 года до продакшена» — stay as
       they are. Note: `stage2.years[].text` and `.focus` are no longer rendered anywhere; the columns
       draw `topics2.groups` and `year.disciplines`.
+- [x] Slide 4 lead: dropped the «10 кредитов» phrase in all five languages, keeping the rest of the
+      sentence; verified at 1280x900 and 535x472 that the phrase is gone, nothing clips and there are
+      no page errors. Other «10 кредитов» places (landing cards, `/engineering` page) stay untouched.
 
 - [x] Transform the landing into an editorial course website; verified both course links, five languages, themes and 320–1440px screens.
 
