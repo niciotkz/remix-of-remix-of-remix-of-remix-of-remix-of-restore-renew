@@ -1,7 +1,6 @@
 // The stage I certificate is issued in Kazakh in every site language (user's request).
 export const certificateKk = {
   label: "Сертификат",
-  title: "курсты сәтті аяқтағаны туралы",
   awardedTo: "Осы сертификат",
   namePlaceholder: "Тегі, аты, әкесінің аты",
   nameCaption: "білім алушының аты-жөні",

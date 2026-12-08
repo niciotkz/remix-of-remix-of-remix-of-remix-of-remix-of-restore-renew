@@ -36,8 +36,7 @@ export function Certificate() {
           <span className="size-[0.8cqw] rotate-45" style={{ background: gold }} />
           <span className="h-[0.12cqw] w-[10cqw]" style={{ background: `linear-gradient(90deg, ${gold}, transparent)` }} />
         </div>
-        <p className="mt-[0.5cqw] text-center text-[1.5cqw] tracking-[0.08em] text-slate-500">{c.title}</p>
-        <p className="mt-[1.4cqw] text-center text-[1.3cqw] text-slate-500">{c.awardedTo}</p>
+        <p className="mt-[1.8cqw] text-center text-[1.3cqw] text-slate-500">{c.awardedTo}</p>
         <div className="mx-auto mt-[0.4cqw] w-[56cqw] border-b-[0.12cqw] pb-[0.3cqw] text-center font-display text-[2.6cqw] font-semibold text-slate-300" style={{ borderColor: ink }}>{c.namePlaceholder}</div>
         <p className="text-center text-[0.95cqw] uppercase tracking-[0.15em] text-slate-400">{c.nameCaption}</p>
         <p className="mt-[1cqw] text-center text-[1.3cqw] text-slate-600">{c.completed}</p>
