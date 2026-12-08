@@ -82,20 +82,25 @@ describe("Landing page copy", () => {
     expect(certificateKk.completed).toBe("Жасанды интеллект микробіліктілік курсының I кезеңін сәтті аяқтағанын растайды:");
   });
 
-  it("records the completed 36-hour training in semester 1 on slide 2", () => {
-    expect(twoCoursesDeck.ru.why.items[0]).toEqual({ title: "1-й семестр", text: "Студенты 4-го курса прошли обучение — 36 часов. К диплому у них есть прототипы. Апробацию прототипов проведут на практике." });
+  it("records the completed 36-hour training and the 95% to 100% result in step 01", () => {
+    expect(twoCoursesDeck.ru.why.items[0]).toEqual({
+      title: "1-й семестр",
+      text: "Студенты 4-го курса прошли обучение — 36 часов. К диплому у них есть прототипы.",
+      impact: "До курса 95% студентов не знали, что такое ИИ-агентная разработка. Сейчас 100% научились ей.",
+    });
   });
 
-  it("schedules the course from semester 2 on slide 2", () => {
-    expect(twoCoursesDeck.ru.why.items[1]).toEqual({ title: "Со 2-го семестра", text: "Внедряем курс в расписание и в Платонус." });
+  it("moves the prototype pilot to step 02 with the semester 2 rollout", () => {
+    expect(twoCoursesDeck.ru.why.items[1]).toEqual({ title: "Со 2-го семестра", text: "Внедряем курс в расписание и в Платонус. Апробацию прототипов проведут на практике." });
   });
 
-  it("covers first-year students and a faculty workshop on slide 2", () => {
+  it("covers first-year students and a faculty workshop in step 03", () => {
     expect(twoCoursesDeck.ru.why.items[2]).toEqual({ title: "На очереди", text: "ППС, 1-й курс бакалавриата, докторанты, магистранты и сотрудники вуза." });
   });
 
-  it("labels the slide 2 block with a comment above the three steps", () => {
-    expect(twoCoursesDeck.ru.why.note).toBe("Что уже сделано и что дальше");
+  it("separates the completed work from the next steps on slide 2", () => {
+    expect(twoCoursesDeck.ru.why.done).toBe("Что уже сделано");
+    expect(twoCoursesDeck.ru.why.next).toBe("Что дальше");
   });
 
   it("states the four-year ideal from year 1 on slide 2", () => {
@@ -109,11 +114,14 @@ describe("Landing page copy", () => {
     expect(digits(why.items[0]?.text ?? "")).toContain("36");
     expect(digits(why.items[1]?.title ?? "")).toContain("2");
     expect(digits(why.items[0]?.text ?? "")).toContain("4");
+    expect(digits(why.items[0]?.impact ?? "")).toEqual(expect.arrayContaining(["95", "100"]));
     expect(digits(why.items[2]?.text ?? "")).toContain("1");
     expect(digits(why.lead)).toContain("1");
     if (locale !== "ru") {
-      expect(why.note).not.toBe(twoCoursesDeck.ru.why.note);
+      expect(why.done).not.toBe(twoCoursesDeck.ru.why.done);
+      expect(why.next).not.toBe(twoCoursesDeck.ru.why.next);
       expect(why.items.map(item => item.text)).not.toEqual(twoCoursesDeck.ru.why.items.map(item => item.text));
+      expect(why.items.map(item => item.impact)).not.toEqual(twoCoursesDeck.ru.why.items.map(item => item.impact));
       expect(why.lead).not.toBe(twoCoursesDeck.ru.why.lead);
     }
   });

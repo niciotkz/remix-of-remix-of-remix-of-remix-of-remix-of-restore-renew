@@ -6,7 +6,7 @@ export type TwoCoursesDeck = {
   button: string;
   ui: { back: string; prev: string; next: string; fullscreen: string; of: string };
   cover: { kicker: string; title: string; subtitle: string; lead: string; stage1: string; stage2: string };
-  why: { kicker: string; title: string; lead: string; note: string; items: { title: string; text: string }[] };
+  why: { kicker: string; title: string; lead: string; done: string; next: string; items: { title: string; text: string; impact?: string }[] };
   stage1: { kicker: string; title: string; lead: string; facts: string[]; points: string[] };
   topics1: { kicker: string; title: string; groups: { title: string; items: string[] }[] };
   topics2: { kicker: string; title: string; groups: { title: string; items: string[] }[] };
@@ -33,10 +33,11 @@ const ru: TwoCoursesDeck = {
     kicker: "План внедрения",
     title: "От обучения — к расписанию",
     lead: "В идеале студент делает прототип с 1-го курса и развивает его четыре года — до продакшена.",
-    note: "Что уже сделано и что дальше",
+    done: "Что уже сделано",
+    next: "Что дальше",
     items: [
-      { title: "1-й семестр", text: "Студенты 4-го курса прошли обучение — 36 часов. К диплому у них есть прототипы. Апробацию прототипов проведут на практике." },
-      { title: "Со 2-го семестра", text: "Внедряем курс в расписание и в Платонус." },
+      { title: "1-й семестр", text: "Студенты 4-го курса прошли обучение — 36 часов. К диплому у них есть прототипы.", impact: "До курса 95% студентов не знали, что такое ИИ-агентная разработка. Сейчас 100% научились ей." },
+      { title: "Со 2-го семестра", text: "Внедряем курс в расписание и в Платонус. Апробацию прототипов проведут на практике." },
       { title: "На очереди", text: "ППС, 1-й курс бакалавриата, докторанты, магистранты и сотрудники вуза." },
     ],
   },
@@ -194,10 +195,11 @@ const kk: TwoCoursesDeck = {
     kicker: "Енгізу жоспары",
     title: "Оқытудан — сабақ кестесіне",
     lead: "Идеалда студент 1-курстан бастап прототип жасайды және оны төрт жыл бойы продакшенге дейін дамытады.",
-    note: "Не істелді, алда не бар",
+    done: "Не істелді",
+    next: "Алда не бар",
     items: [
-      { title: "1-семестр", text: "4-курс студенттері 36 сағаттық оқытудан өтті. Дипломдық жұмыстарына прототиптері бар. Прототиптерді практика кезінде апробациядан өткізеді." },
-      { title: "2-семестрден бастап", text: "Курсты сабақ кестесіне және Платонусқа енгіземіз." },
+      { title: "1-семестр", text: "4-курс студенттері 36 сағаттық оқытудан өтті. Дипломдық жұмыстарына прототиптері бар.", impact: "Курсқа дейін студенттердің 95%-ы ЖИ агенттік әзірлеудің не екенін білмеді. Қазір 100%-ы оны меңгерді." },
+      { title: "2-семестрден бастап", text: "Курсты сабақ кестесіне және Платонусқа енгіземіз. Прототиптерді практика кезінде апробациядан өткізеді." },
       { title: "Кезекте", text: "ПОҚ, бакалавриаттың 1-курсы, докторанттар, магистранттар және университет қызметкерлері." },
     ],
   },
@@ -355,10 +357,11 @@ const en: TwoCoursesDeck = {
     kicker: "Rollout plan",
     title: "From training to the timetable",
     lead: "Ideally, a student builds a prototype from year 1 and develops it for four years, all the way to production.",
-    note: "What's done and what's next",
+    done: "What's done",
+    next: "What's next",
     items: [
-      { title: "Semester 1", text: "4th-year students completed 36 hours of training. They have prototypes for their diploma projects. They will pilot the prototypes during their practicum." },
-      { title: "From semester 2", text: "We will add the course to the timetable and to Platonus." },
+      { title: "Semester 1", text: "4th-year students completed 36 hours of training. They have prototypes for their diploma projects.", impact: "Before the course, 95% of students did not know what AI agentic development was. Now 100% have learned it." },
+      { title: "From semester 2", text: "We will add the course to the timetable and to Platonus. Students will pilot their prototypes during their practicum." },
       { title: "Next in line", text: "Faculty, 1st-year bachelor's students, doctoral students, master's students and university staff." },
     ],
   },
@@ -516,10 +519,11 @@ const uz: TwoCoursesDeck = {
     kicker: "Joriy etish rejasi",
     title: "Oʻqitishdan — dars jadvaliga",
     lead: "Ideal holda talaba 1-kurstdan boshlab prototip yaratadi va uni toʻrt yil davomida ishlab chiqarishgacha yetkazadi.",
-    note: "Nima qilindi va bundan keyin nima",
+    done: "Nima qilindi",
+    next: "Bundan keyin nima",
     items: [
-      { title: "1-semestr", text: "4-kurs talabalari 36 soatlik oʻqitishdan oʻtdi. Diplom ishlari uchun prototiplari bor. Prototiplarni amaliyot davomida aprobatsiyadan oʻtkazadilar." },
-      { title: "2-semestrdan", text: "Kursni dars jadvaliga va Platonusga joriy etamiz." },
+      { title: "1-semestr", text: "4-kurs talabalari 36 soatlik oʻqitishdan oʻtdi. Diplom ishlari uchun prototiplari bor.", impact: "Kursdan oldin talabalarning 95% i SI agentli ishlab chiqish nima ekanini bilmagan. Hozir 100% i uni oʻrgangan." },
+      { title: "2-semestrdan", text: "Kursni dars jadvaliga va Platonusga joriy etamiz. Prototiplarni amaliyot davomida aprobatsiyadan oʻtkazadilar." },
       { title: "Navbatda", text: "Oʻqituvchilar, bakalavriatning 1-kursi, doktorantlar, magistrantlar va universitet xodimlari." },
     ],
   },
@@ -677,10 +681,11 @@ const ky: TwoCoursesDeck = {
     kicker: "Ишке ашыруу планы",
     title: "Окутуудан — сабак кестесине",
     lead: "Идеалда студент 1-курстан тартып прототип түзөт жана аны төрт жыл бою продакшенге чейин өнүктүрөт.",
-    note: "Эмне жасалды жана алдыда эмне бар",
+    done: "Эмне жасалды",
+    next: "Алдыда эмне бар",
     items: [
-      { title: "1-семестр", text: "4-курстун студенттери 36 сааттык окутуудан өттү. Дипломдук иштерине прототиптери бар. Прототиптерди практика учурунда апробациядан өткөрүшөт." },
-      { title: "2-семестрден баштап", text: "Курсту сабак кестесине жана Платонуска киргизебиз." },
+      { title: "1-семестр", text: "4-курстун студенттери 36 сааттык окутуудан өттү. Дипломдук иштерине прототиптери бар.", impact: "Курска чейин студенттердин 95%ы ЖИ агенттик иштеп чыгуунун эмне экенин билишкен эмес. Азыр 100%ы аны үйрөнүштү." },
+      { title: "2-семестрден баштап", text: "Курсту сабак кестесине жана Платонуска киргизебиз. Прототиптерди практика учурунда апробациядан өткөрүшөт." },
       { title: "Кезекте", text: "Окутуучулар, бакалавриаттын 1-курсу, докторанттар, магистранттар жана университет кызматкерлери." },
     ],
   },

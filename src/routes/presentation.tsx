@@ -103,18 +103,25 @@ function slides(d: TwoCoursesDeck): ReactNode[] {
     <Frame key="why" k={d.why.kicker}>
       <h2 className={title}>{d.why.title}</h2>
       <p className={cn(lead, "mt-[1.4cqw] max-w-[86cqw]")}>{d.why.lead}</p>
-      <div className="presentation-bottom">
-        <p className="presentation-reason-note">{d.why.note}</p>
-        <div className="presentation-reason-grid grid grid-cols-3 gap-[1.2cqw]">
-          {d.why.items.map((item, i) => {
-            const Icon = icons[i] ?? Sparkles;
-            return <div key={item.title} className="presentation-panel presentation-reason">
-              <div className="flex items-center justify-between"><span className="presentation-number">0{i + 1}</span><Icon className="size-[2.4cqw] text-deck-accent" /></div>
-              <h3 className="presentation-card-title mt-[2cqw]">{item.title}</h3>
-              <p className="presentation-body mt-[1cqw]">{item.text}</p>
-            </div>;
-          })}
-        </div>
+      <div className="presentation-bottom presentation-rollout">
+        {[
+          { label: d.why.done, items: d.why.items.slice(0, 1), offset: 0 },
+          { label: d.why.next, items: d.why.items.slice(1), offset: 1 },
+        ].map(group => <section key={group.label} className="presentation-rollout-group">
+          <p className="presentation-reason-note">{group.label}</p>
+          <div className="presentation-reason-grid">
+            {group.items.map((item, i) => {
+              const n = i + group.offset;
+              const Icon = icons[n] ?? Sparkles;
+              return <div key={item.title} className="presentation-panel presentation-reason">
+                <div className="flex items-center justify-between"><span className="presentation-number">0{n + 1}</span><Icon className="size-[2.4cqw] text-deck-accent" /></div>
+                <h3 className="presentation-card-title mt-[2cqw]">{item.title}</h3>
+                <p className="presentation-body mt-[1cqw]">{item.text}</p>
+                {item.impact && <p className="presentation-body presentation-reason-impact">{item.impact}</p>}
+              </div>;
+            })}
+          </div>
+        </section>)}
       </div>
     </Frame>,
 

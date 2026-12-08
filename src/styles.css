@@ -552,10 +552,29 @@
   background: var(--deck-card);
   border-top: 0.3cqw solid var(--deck-accent);
 }
+.presentation-rollout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 1.2cqw;
+}
+.presentation-rollout-group { min-width: 0; display: flex; flex-direction: column; }
+.presentation-reason-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 1.2cqw;
+  flex: 1;
+}
 .presentation-reason-grid .presentation-reason { min-height: 20cqw; padding: 1.6cqw; }
 .presentation-reason-grid .presentation-number { font-size: 2.6cqw; }
 .presentation-reason-grid .presentation-card-title { font-size: 1.65cqw; }
 .presentation-reason-grid .presentation-body { font-size: 1.3cqw; line-height: 1.45; }
+.presentation-reason-impact {
+  margin-top: 0.9cqw;
+  padding-top: 0.9cqw;
+  border-top: 1px solid var(--deck-line);
+  color: var(--deck-ink);
+  font-weight: 600;
+}
 .presentation-reason-note {
   display: flex;
   align-items: center;
