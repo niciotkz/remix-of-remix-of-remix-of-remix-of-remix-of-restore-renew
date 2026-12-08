@@ -1,0 +1,367 @@
+// Grants, accelerators and competitions the assistant can prepare an application for. Calls change
+// every year, so each card links to the official page and the interface asks to check the terms
+// there; the platform prepares documents and never submits on the user's behalf.
+// Programme names stay in their official form in every language.
+import type { Locale } from "@/lib/locale";
+
+export type OpportunityKind = "grant" | "accelerator" | "competition";
+export type Audience = "faculty" | "young" | "student";
+
+export type Opportunity = {
+  id: string;
+  kind: OpportunityKind;
+  audience: readonly Audience[];
+  org: string;
+  url: string;
+  title: Record<Locale, string>;
+  summary: Record<Locale, string>;
+  amount: Record<Locale, string> | null;
+  // Sections of the application the assistant drafts.
+  sections: Record<Locale, readonly string[]>;
+};
+
+const grantSections = {
+  ru: [
+    "Аннотация",
+    "Актуальность и обоснование",
+    "Научная новизна",
+    "Цель и задачи",
+    "Методология",
+    "Ожидаемые результаты и публикации",
+    "Календарный план",
+    "Команда и квалификация",
+    "Структура бюджета",
+    "Риски и как их снизить",
+  ],
+  kk: [
+    "Аңдатпа",
+    "Өзектілігі мен негіздемесі",
+    "Ғылыми жаңалығы",
+    "Мақсаты мен міндеттері",
+    "Әдістемесі",
+    "Күтілетін нәтижелер мен жарияланымдар",
+    "Күнтізбелік жоспар",
+    "Команда және біліктілік",
+    "Бюджет құрылымы",
+    "Тәуекелдер және оларды азайту",
+  ],
+  en: [
+    "Abstract",
+    "Relevance and rationale",
+    "Scientific novelty",
+    "Aim and objectives",
+    "Methodology",
+    "Expected results and publications",
+    "Work schedule",
+    "Team and qualifications",
+    "Budget structure",
+    "Risks and how to reduce them",
+  ],
+  uz: [
+    "Annotatsiya",
+    "Dolzarbligi va asoslanishi",
+    "Ilmiy yangiligi",
+    "Maqsad va vazifalar",
+    "Metodologiya",
+    "Kutilayotgan natijalar va nashrlar",
+    "Kalendar reja",
+    "Jamoa va malaka",
+    "Byudjet tuzilmasi",
+    "Xatarlar va ularni kamaytirish",
+  ],
+  ky: [
+    "Аннотация",
+    "Актуалдуулугу жана негиздемеси",
+    "Илимий жаңылыгы",
+    "Максаты жана милдеттери",
+    "Методологиясы",
+    "Күтүлгөн натыйжалар жана басылмалар",
+    "Календардык план",
+    "Команда жана квалификация",
+    "Бюджеттин түзүмү",
+    "Тобокелдиктер жана аларды азайтуу",
+  ],
+} as const;
+
+const startupSections = {
+  ru: [
+    "Проблема и для кого она",
+    "Решение и прототип",
+    "Чем отличаемся от аналогов",
+    "Рынок и первые клиенты",
+    "Бизнес-модель",
+    "Что уже сделано (трекшн)",
+    "Команда",
+    "Что просим у программы",
+  ],
+  kk: [
+    "Мәселе және ол кімге қатысты",
+    "Шешім және прототип",
+    "Аналогтардан айырмашылығымыз",
+    "Нарық және алғашқы клиенттер",
+    "Бизнес-модель",
+    "Не істеліп қойды (трекшн)",
+    "Команда",
+    "Бағдарламадан не сұраймыз",
+  ],
+  en: [
+    "The problem and who has it",
+    "Solution and prototype",
+    "How we differ from the alternatives",
+    "Market and first customers",
+    "Business model",
+    "What is already done (traction)",
+    "Team",
+    "What we ask of the programme",
+  ],
+  uz: [
+    "Muammo va u kimga tegishli",
+    "Yechim va prototip",
+    "Analoglardan farqimiz",
+    "Bozor va dastlabki mijozlar",
+    "Biznes-model",
+    "Allaqachon qilingan ishlar (trekshn)",
+    "Jamoa",
+    "Dasturdan nima soʻraymiz",
+  ],
+  ky: [
+    "Көйгөй жана ал кимге тиешелүү",
+    "Чечим жана прототип",
+    "Аналогдордон айырмачылыгыбыз",
+    "Рынок жана алгачкы кардарлар",
+    "Бизнес-модель",
+    "Эмне жасалып калды (трекшн)",
+    "Команда",
+    "Программадан эмнени сурайбыз",
+  ],
+} as const;
+
+export const opportunities: readonly Opportunity[] = [
+  {
+    id: "science-grant",
+    kind: "grant",
+    audience: ["faculty", "young"],
+    org: "Комитет науки МНВО РК",
+    url: "https://www.gov.kz/memleket/entities/science",
+    title: {
+      ru: "Грантовое финансирование научных исследований",
+      kk: "Ғылыми зерттеулерді гранттық қаржыландыру",
+      en: "Grant funding for scientific research",
+      uz: "Ilmiy tadqiqotlarni grant asosida moliyalashtirish",
+      ky: "Илимий изилдөөлөрдү гранттык каржылоо",
+    },
+    summary: {
+      ru: "Ежегодные конкурсы на фундаментальные и прикладные исследования. Заявки проходят государственную научно-техническую экспертизу и ННС.",
+      kk: "Іргелі және қолданбалы зерттеулерге жыл сайынғы конкурстар. Өтінімдер мемлекеттік ғылыми-техникалық сараптамадан және ҰҒК-тен өтеді.",
+      en: "Annual calls for fundamental and applied research. Applications go through the state scientific and technical review and the National Scientific Councils.",
+      uz: "Fundamental va amaliy tadqiqotlar boʻyicha har yilgi tanlovlar. Arizalar davlat ilmiy-texnik ekspertizasidan va Milliy ilmiy kengashlardan oʻtadi.",
+      ky: "Фундаменталдык жана колдонмо изилдөөлөргө жыл сайынкы конкурстар. Арыздар мамлекеттик илимий-техникалык экспертизадан жана Улуттук илимий кеңештерден өтөт.",
+    },
+    amount: null,
+    sections: grantSections,
+  },
+  {
+    id: "zhas-galym",
+    kind: "grant",
+    audience: ["young"],
+    org: "Комитет науки МНВО РК",
+    url: "https://www.gov.kz/memleket/entities/science",
+    title: {
+      ru: "«Жас ғалым» — гранты молодым учёным",
+      kk: "«Жас ғалым» — жас ғалымдарға гранттар",
+      en: "Zhas Galym — grants for young scientists",
+      uz: "«Жас ғалым» — yosh olimlar uchun grantlar",
+      ky: "«Жас ғалым» — жаш окумуштууларга гранттар",
+    },
+    summary: {
+      ru: "Фундаментальные и прикладные исследования молодых учёных-постдокторантов, проект до 36 месяцев.",
+      kk: "Жас ғалым-постдокторанттардың іргелі және қолданбалы зерттеулері, жоба 36 айға дейін.",
+      en: "Fundamental and applied research by young postdoctoral researchers; projects last up to 36 months.",
+      uz: "Yosh postdoktorant olimlarning fundamental va amaliy tadqiqotlari, loyiha muddati 36 oygacha.",
+      ky: "Жаш окумуштуу-постдокторанттардын фундаменталдык жана колдонмо изилдөөлөрү, долбоор 36 айга чейин.",
+    },
+    amount: {
+      ru: "до 30 млн ₸ на проект (цикл 2026–2028)",
+      kk: "жобаға 30 млн ₸ дейін (2026–2028 цикл)",
+      en: "up to ₸30 million per project (2026–2028 cycle)",
+      uz: "loyiha uchun 30 mln ₸ gacha (2026–2028-yillar sikli)",
+      ky: "долбоорго 30 млн ₸ чейин (2026–2028-жылдардагы цикл)",
+    },
+    sections: grantSections,
+  },
+  {
+    id: "erasmus",
+    kind: "grant",
+    audience: ["faculty"],
+    org: "Erasmus+ (European Commission)",
+    url: "https://erasmus-plus.ec.europa.eu/",
+    title: {
+      ru: "Erasmus+: проекты вузов и мобильность",
+      kk: "Erasmus+: ЖОО жобалары және академиялық ұтқырлық",
+      en: "Erasmus+: university projects and mobility",
+      uz: "Erasmus+: OTM loyihalari va akademik mobillik",
+      ky: "Erasmus+: ЖОЖ долбоорлору жана академиялык мобилдүүлүк",
+    },
+    summary: {
+      ru: "Проекты развития потенциала высшего образования, академическая мобильность преподавателей и студентов.",
+      kk: "Жоғары білім әлеуетін дамыту жобалары, оқытушылар мен студенттердің академиялық ұтқырлығы.",
+      en: "Capacity-building projects in higher education and academic mobility for teaching staff and students.",
+      uz: "Oliy taʼlim salohiyatini rivojlantirish loyihalari, oʻqituvchilar va talabalarning akademik mobilligi.",
+      ky: "Жогорку билим берүүнүн потенциалын өнүктүрүү долбоорлору, окутуучулар менен студенттердин академиялык мобилдүүлүгү.",
+    },
+    amount: null,
+    sections: grantSections,
+  },
+  {
+    id: "aeif",
+    kind: "grant",
+    audience: ["faculty", "young"],
+    org: "U.S. Mission to Kazakhstan",
+    url: "https://kz.usembassy.gov/",
+    title: {
+      ru: "AEIF: фонд инициатив выпускников программ США",
+      kk: "AEIF: АҚШ бағдарламалары түлектерінің бастамалар қоры",
+      en: "AEIF: Alumni Engagement Innovation Fund",
+      uz: "AEIF: AQSh dasturlari bitiruvchilarining tashabbuslar jamgʻarmasi",
+      ky: "AEIF: АКШ программаларынын бүтүрүүчүлөрүнүн демилгелер фонду",
+    },
+    summary: {
+      ru: "Гранты на общественные и образовательные проекты команд с участием выпускников программ обмена США.",
+      kk: "АҚШ алмасу бағдарламалары түлектері бар командалардың қоғамдық және білім беру жобаларына гранттар.",
+      en: "Grants for public and educational projects run by teams that include alumni of US exchange programmes.",
+      uz: "AQSh almashinuv dasturlari bitiruvchilari ishtirok etgan jamoalarning ijtimoiy va taʼlim loyihalari uchun grantlar.",
+      ky: "АКШнын алмашуу программаларынын бүтүрүүчүлөрү катышкан командалардын коомдук жана билим берүү долбоорлоруна гранттар.",
+    },
+    amount: null,
+    sections: grantSections,
+  },
+  {
+    id: "astana-hub",
+    kind: "accelerator",
+    audience: ["student", "young"],
+    org: "Astana Hub",
+    url: "https://astanahub.com/",
+    title: {
+      ru: "Акселераторы Astana Hub",
+      kk: "Astana Hub акселераторлары",
+      en: "Astana Hub accelerators",
+      uz: "Astana Hub akseleratorlari",
+      ky: "Astana Hub акселераторлору",
+    },
+    summary: {
+      ru: "Инкубация и акселерация IT-стартапов, статус участника технопарка, программы Seed Money и Techpreneurs.",
+      kk: "IT-стартаптарды инкубациялау және акселерациялау, технопарк қатысушысы мәртебесі, Seed Money және Techpreneurs бағдарламалары.",
+      en: "Incubation and acceleration of IT start-ups, technology park participant status, the Seed Money and Techpreneurs programmes.",
+      uz: "IT-startaplarni inkubatsiya va akseleratsiya qilish, texnopark ishtirokchisi maqomi, Seed Money va Techpreneurs dasturlari.",
+      ky: "IT-стартаптарды инкубациялоо жана акселерациялоо, технопарктын катышуучусу статусу, Seed Money жана Techpreneurs программалары.",
+    },
+    amount: null,
+    sections: startupSections,
+  },
+  {
+    id: "astana-hub-battle",
+    kind: "competition",
+    audience: ["student", "young"],
+    org: "Astana Hub",
+    url: "https://astanahub.com/",
+    title: {
+      ru: "Astana Hub Battle — стартап-битва",
+      kk: "Astana Hub Battle — стартап-шайқас",
+      en: "Astana Hub Battle — a start-up battle",
+      uz: "Astana Hub Battle — startaplar bellashuvi",
+      ky: "Astana Hub Battle — стартаптардын беттеши",
+    },
+    summary: {
+      ru: "Международный питч-конкурс стартапов с призовым фондом. В 2026 году — $100 000.",
+      kk: "Жүлде қоры бар стартаптардың халықаралық питч-конкурсы. 2026 жылы — $100 000.",
+      en: "An international start-up pitch competition with a prize fund: $100,000 in 2026.",
+      uz: "Mukofot jamgʻarmasiga ega xalqaro startap pitch-tanlovi. 2026-yilda — $100 000.",
+      ky: "Байге фонду бар стартаптардын эл аралык питч-сынагы. 2026-жылы — $100 000.",
+    },
+    amount: {
+      ru: "призовой фонд $100 000 (2026)",
+      kk: "жүлде қоры $100 000 (2026)",
+      en: "prize fund $100,000 (2026)",
+      uz: "mukofot jamgʻarmasi $100 000 (2026)",
+      ky: "байге фонду $100 000 (2026)",
+    },
+    sections: startupSections,
+  },
+  {
+    id: "nu-social-startup",
+    kind: "grant",
+    audience: ["student"],
+    org: "NU Impact Foundation",
+    url: "https://fund.nu.edu.kz/en/ecosystem/",
+    title: {
+      ru: "Social Startup — гранты социальным стартапам",
+      kk: "Social Startup — әлеуметтік стартаптарға гранттар",
+      en: "Social Startup — grants for social start-ups",
+      uz: "Social Startup — ijtimoiy startaplar uchun grantlar",
+      ky: "Social Startup — социалдык стартаптарга гранттар",
+    },
+    summary: {
+      ru: "Финансирование студенческих и молодёжных стартапов с социальным эффектом.",
+      kk: "Әлеуметтік әсері бар студенттік және жастар стартаптарын қаржыландыру.",
+      en: "Funding for student and youth start-ups with a social impact.",
+      uz: "Ijtimoiy samaraga ega talabalar va yoshlar startaplarini moliyalashtirish.",
+      ky: "Социалдык таасири бар студенттик жана жаштар стартаптарын каржылоо.",
+    },
+    amount: {
+      ru: "до 3 000 000 ₸",
+      kk: "3 000 000 ₸ дейін",
+      en: "up to ₸3,000,000",
+      uz: "3 000 000 ₸ gacha",
+      ky: "3 000 000 ₸ чейин",
+    },
+    sections: startupSections,
+  },
+  {
+    id: "qazinnovations",
+    kind: "grant",
+    audience: ["young", "faculty"],
+    org: "QazInnovations",
+    url: "https://qazinn.kz/",
+    title: {
+      ru: "Инновационные гранты QazInnovations",
+      kk: "QazInnovations инновациялық гранттары",
+      en: "QazInnovations innovation grants",
+      uz: "QazInnovations innovatsion grantlari",
+      ky: "QazInnovations инновациялык гранттары",
+    },
+    summary: {
+      ru: "Государственная поддержка коммерциализации технологий и инновационных проектов.",
+      kk: "Технологияларды коммерцияландыруға және инновациялық жобаларға мемлекеттік қолдау.",
+      en: "State support for the commercialisation of technologies and for innovation projects.",
+      uz: "Texnologiyalarni tijoratlashtirish va innovatsion loyihalarni davlat tomonidan qoʻllab-quvvatlash.",
+      ky: "Технологияларды коммерциялаштырууну жана инновациялык долбоорлорду мамлекеттик колдоо.",
+    },
+    amount: null,
+    sections: startupSections,
+  },
+  {
+    id: "y-combinator",
+    kind: "accelerator",
+    audience: ["student", "young"],
+    org: "Y Combinator",
+    url: "https://www.ycombinator.com/apply",
+    title: {
+      ru: "Y Combinator",
+      kk: "Y Combinator",
+      en: "Y Combinator",
+      uz: "Y Combinator",
+      ky: "Y Combinator",
+    },
+    summary: {
+      ru: "Международный акселератор: инвестиции и трёхмесячная программа в обмен на долю.",
+      kk: "Халықаралық акселератор: инвестиция және үлес үшін үш айлық бағдарлама.",
+      en: "An international accelerator: investment and a three-month programme in exchange for equity.",
+      uz: "Xalqaro akselerator: ulush evaziga investitsiya va uch oylik dastur.",
+      ky: "Эл аралык акселератор: үлүшкө алмашуу шартында инвестиция жана үч айлык программа.",
+    },
+    amount: null,
+    sections: startupSections,
+  },
+];
+
+export const opportunityById = (id: string) => opportunities.find((item) => item.id === id);

@@ -1,0 +1,50 @@
+# Roadmap
+
+State checked on 2026-12-08, right after the remix: 19 test files and 240 tests pass, the preview
+serves (HTTP 200), demo sign-in works for a student and for a teacher, and a lesson opens with all its
+tabs and no console errors. The copy is intact.
+
+## Open
+
+- [x] Add a landing Roadmap link and a VS Code-style workspace: prototype input, universal three-year/six-semester discipline layers adapted to the project and audience, teacher-agent example, task details, session-only marks and Markdown export. Browser-based template generation (no AI calls); verified custom input → six semesters → mark → export, search and navigation at 320/390/728/1440px; all 254 tests pass.
+
+- [x] Add slide 4's three-year integration of all university disciplines into one project, with real application beyond theory; verified five languages at 390, 728 and 1440px and 27 existing tests.
+
+- [x] Move Hugging Face and Ollama to stage II, remove presentation slide 6, and state successful stage I completion on the certificate; verified at 728 and 1440px, six-slide navigation, all logos and 27 existing tests.
+
+- [x] Combine presentation slides 4–6 into two: stage II topics by year and the whole product journey; verified all five languages at 390, 778 and 1440px, six-slide navigation and 27 existing tests.
+
+- [x] Combine presentation slides 3–4 into one stage I overview with all six topic groups and four outcomes.
+- [ ] Replace the merged slide's image — waiting for the user to resend the missing attachment.
+
+- [x] Transform the landing into an editorial course website; verified both course links, five languages, themes and 320–1440px screens.
+
+- [x] Improve `/presentation`: add the main topics of both stages, student/AI robot imagery,
+      and refine the slide design; verify navigation and small-screen layouts.
+- [x] Redesign slide 4 with the main stage I topics, including CustDev interviews; verified all five languages at 390, 714 and 1440px, navigation and 17 existing tests.
+- [x] Replace slide 4 blocks 05–06 with backend deployment, Kazakhstan hosting, security and Pitch Day defence; verified five languages at 390, 714 and 1440px and 17 existing tests.
+- [x] Add marketing, science and startup to slide 7 alongside its engineering topics; verified five languages at 390, 714 and 1440px, navigation and 17 existing tests.
+- [x] Update slide 6's three-year path to include marketing, science and startup; verified five languages at 390, 714 and 1440px, navigation and 17 existing tests.
+
+- [ ] Direction for this remix — asked the user: own course / run for real students / explore the
+      demo first / trim it down. Everything below waits on this except the publish fixes.
+
+## Must fix before publishing
+
+- [x] `wrangler.jsonc` no longer names the **original** project's D1 database (`proto-ai-lms`) or R2
+      bucket (`proto-ai-files`): the remix now points at its own `proto-ai-remix-lms` /
+      `proto-ai-remix-files` with a zero `database_id`, so a deploy refuses until you create them
+      (`npx wrangler d1 create proto-ai-remix-lms`, `npx wrangler r2 bucket create proto-ai-remix-files`)
+      and paste the id. Docs and README updated to the same names.
+- [x] `GOOGLE_CLIENT_ID` in `wrangler.jsonc` cleared — the original project's OAuth client is gone and
+      the Google button is hidden. Add this remix's own client id (docs/deploy-cloudflare.md, section 1)
+      to bring the button back.
+- [ ] Keep `LMS_DEMO=0` on the real site (it is already set); demo people and one-click logins stay
+      off there. Locally the demo stays on so the app can be explored.
+- [ ] `ANTHROPIC_API_KEY` is not set anywhere, so the AI assistant runs in its offline mode. Add it
+      as a server secret only if AI answers are wanted.
+
+## Later, once the direction is set
+
+- [ ] Fill in whatever the chosen direction needs (course content and branding, or the campus setup
+      for real groups, or the cut-down feature set).

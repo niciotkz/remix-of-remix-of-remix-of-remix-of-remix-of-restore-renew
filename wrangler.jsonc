@@ -1,0 +1,36 @@
+// Cloudflare Workers settings for the pilot. The build (nitro) merges this into
+// .output/server/wrangler.json; deploy with `wrangler deploy` from .output/server.
+// Setup steps: docs/deploy-cloudflare.md.
+{
+  "name": "proto-ai",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    {
+      // The LMS looks for its database under this binding name.
+      "binding": "DB",
+      // This remix's own database: created with `npx wrangler d1 create proto-ai-remix-lms`.
+      // Never point this at the original project's `proto-ai-lms` — the two sites must not
+      // share one database.
+      "database_name": "proto-ai-remix-lms",
+      // Paste the `database_id` from the `wrangler d1 create` answer here. It stays a zero
+      // uuid until then, so `wrangler deploy` refuses instead of writing into someone else's data.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+    },
+  ],
+  "r2_buckets": [
+    {
+      // РК2 files (code ZIP, slides, video, report): src/lms/server/storage.ts.
+      // Created once with `npx wrangler r2 bucket create proto-ai-remix-files`.
+      "binding": "FILES",
+      "bucket_name": "proto-ai-remix-files",
+    },
+  ],
+  "vars": {
+    // Demo people and one-click logins stay off on the real site.
+    "LMS_DEMO": "0",
+    // Public id of the Google OAuth client; empty hides the Google button.
+    // The original project's client id was removed here: this remix needs its own
+    // (docs/deploy-cloudflare.md, section 1) or the button stays hidden.
+    "GOOGLE_CLIENT_ID": "",
+  },
+}
