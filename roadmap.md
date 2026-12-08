@@ -22,11 +22,14 @@ about the merged slide the user meant to supply an image for, not a broken page.
 
 - [x] Combine presentation slides 3–4 into one stage I overview with all six topic groups and four outcomes.
 - [ ] Replace the merged slide's image — waiting for the user to resend the missing attachment.
-- [x] Slide 4 lead rewritten for the real course (30 weeks in two semesters, 10 credits, the prototype
-      as the thing the disciplines build onto) in all five languages; verified at 1280x900 and 1125x700
-      with no clipping. The user cancelled both clarifying questions, so the wording stands and the
-      remaining «3 года» places — the slide's 1/2/3 год columns, the «Весь путь» step «3 года
-      инженерии» and the cover's «Этап II · 3 года до продакшена» — stay as they are.
+- [x] Slide 4 lead rewritten twice: first for the real course (30 weeks in two semesters, 10 credits),
+      then to describe the three rows each year column now carries — engineering modules, one track
+      (marketing, science or startup) and the university disciplines — in all five languages; verified
+      at 1280x900, 1125x700 and 535x472 with no clipping. The user cancelled both clarifying questions,
+      so the wording stands and the remaining «3 года» places — the slide's 1/2/3 год columns, the
+      «Весь путь» step «3 года инженерии» and the cover's «Этап II · 3 года до продакшена» — stay as
+      they are. Note: `stage2.years[].text` and `.focus` are no longer rendered anywhere; the columns
+      draw `topics2.groups` and `year.disciplines`.
 
 - [x] Transform the landing into an editorial course website; verified both course links, five languages, themes and 320–1440px screens.
 
