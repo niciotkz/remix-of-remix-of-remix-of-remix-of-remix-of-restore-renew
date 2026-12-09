@@ -13,7 +13,7 @@ export type TwoCoursesDeck = {
   skills: { kicker: string; title: string; items: string[]; groups: { title: string; items: string[] }[] };
   selection: { kicker: string; title: string; lead: string; steps: string[] };
   stage2: { kicker: string; title: string; lead: string; years: { year: string; text: string; focus: string; disciplines: { title: string; items: string[] } }[] };
-  path: { kicker: string; title: string; steps: { label: string; text: string }[] };
+  path: { kicker: string; title: string; steps: { label: string; text: string; note?: string }[] };
   certificate: { kicker: string; label: string; title: string; course: string; awarded: string; topicsTitle: string; note: string };
   end: { kicker: string; title: string; lead: string; primary: string; secondary: string };
 };
@@ -36,7 +36,7 @@ const ru: TwoCoursesDeck = {
     done: "Что уже сделано",
     next: "Что дальше",
     items: [
-      { title: "1-й семестр", text: "Студенты 4-го курса прошли обучение — 36 часов. К диплому у них есть прототипы.", impact: "До курса 95% студентов не знали, что такое ИИ-агентная разработка. Сейчас 100% научились ей." },
+      { title: "1-й семестр", text: "Студенты 4-го курса прошли обучение — 36 часов. К диплому у них есть прототипы. Обучение прошли 11 групп факультета физики и математики.", impact: "До курса 95% студентов не знали, что такое ИИ-агентная разработка. Сейчас 100% научились ей." },
       { title: "Со 2-го семестра", text: "Внедряем курс в расписание и в Платонус. Апробацию прототипов проведут на практике." },
       { title: "На очереди", text: "ППС, 1-й курс бакалавриата, докторанты, магистранты и сотрудники вуза." },
     ],
@@ -159,7 +159,7 @@ const ru: TwoCoursesDeck = {
       { label: "Этап I", text: "Прототип с ИИ-агентом" },
       { label: "Отбор", text: "Лучшие проекты" },
       { label: "Этап II", text: "3 года инженерии" },
-      { label: "Продакшен", text: "Готовый продукт" },
+      { label: "Продакшен", text: "Готовый продукт", note: "Наука · стартап · Астана Хаб" },
     ],
   },
   certificate: {
@@ -198,7 +198,7 @@ const kk: TwoCoursesDeck = {
     done: "Не істелді",
     next: "Алда не бар",
     items: [
-      { title: "1-семестр", text: "4-курс студенттері 36 сағаттық оқытудан өтті. Дипломдық жұмыстарына прототиптері бар.", impact: "Курсқа дейін студенттердің 95%-ы ЖИ агенттік әзірлеудің не екенін білмеді. Қазір 100%-ы оны меңгерді." },
+      { title: "1-семестр", text: "4-курс студенттері 36 сағаттық оқытудан өтті. Дипломдық жұмыстарына прототиптері бар. Физика және математика факультетінің 11 тобы оқытудан өтті.", impact: "Курсқа дейін студенттердің 95%-ы ЖИ агенттік әзірлеудің не екенін білмеді. Қазір 100%-ы оны меңгерді." },
       { title: "2-семестрден бастап", text: "Курсты сабақ кестесіне және Платонусқа енгіземіз. Прототиптерді практика кезінде апробациядан өткізеді." },
       { title: "Кезекте", text: "ПОҚ, бакалавриаттың 1-курсы, докторанттар, магистранттар және университет қызметкерлері." },
     ],
@@ -321,7 +321,7 @@ const kk: TwoCoursesDeck = {
       { label: "I кезең", text: "ЖИ-агентпен прототип" },
       { label: "Іріктеу", text: "Үздік жобалар" },
       { label: "II кезең", text: "3 жыл инженерия" },
-      { label: "Продакшен", text: "Дайын өнім" },
+      { label: "Продакшен", text: "Дайын өнім", note: "Ғылым · стартап · Astana Hub" },
     ],
   },
   certificate: {
@@ -360,7 +360,7 @@ const en: TwoCoursesDeck = {
     done: "What's done",
     next: "What's next",
     items: [
-      { title: "Semester 1", text: "4th-year students completed 36 hours of training. They have prototypes for their diploma projects.", impact: "Before the course, 95% of students did not know what AI agentic development was. Now 100% have learned it." },
+      { title: "Semester 1", text: "4th-year students completed 36 hours of training. They have prototypes for their diploma projects. 11 groups from the Faculty of Physics and Mathematics completed the training.", impact: "Before the course, 95% of students did not know what AI agentic development was. Now 100% have learned it." },
       { title: "From semester 2", text: "We will add the course to the timetable and to Platonus. Students will pilot their prototypes during their practicum." },
       { title: "Next in line", text: "Faculty, 1st-year bachelor's students, doctoral students, master's students and university staff." },
     ],
@@ -483,7 +483,7 @@ const en: TwoCoursesDeck = {
       { label: "Stage I", text: "Prototype with an AI agent" },
       { label: "Selection", text: "The best projects" },
       { label: "Stage II", text: "3 years of engineering" },
-      { label: "Production", text: "A finished product" },
+      { label: "Production", text: "A finished product", note: "Science · startup · Astana Hub" },
     ],
   },
   certificate: {
@@ -522,7 +522,7 @@ const uz: TwoCoursesDeck = {
     done: "Nima qilindi",
     next: "Bundan keyin nima",
     items: [
-      { title: "1-semestr", text: "4-kurs talabalari 36 soatlik oʻqitishdan oʻtdi. Diplom ishlari uchun prototiplari bor.", impact: "Kursdan oldin talabalarning 95% i SI agentli ishlab chiqish nima ekanini bilmagan. Hozir 100% i uni oʻrgangan." },
+      { title: "1-semestr", text: "4-kurs talabalari 36 soatlik oʻqitishdan oʻtdi. Diplom ishlari uchun prototiplari bor. Fizika va matematika fakultetining 11 guruhi oʻqitishdan oʻtdi.", impact: "Kursdan oldin talabalarning 95% i SI agentli ishlab chiqish nima ekanini bilmagan. Hozir 100% i uni oʻrgangan." },
       { title: "2-semestrdan", text: "Kursni dars jadvaliga va Platonusga joriy etamiz. Prototiplarni amaliyot davomida aprobatsiyadan oʻtkazadilar." },
       { title: "Navbatda", text: "Oʻqituvchilar, bakalavriatning 1-kursi, doktorantlar, magistrantlar va universitet xodimlari." },
     ],
@@ -645,7 +645,7 @@ const uz: TwoCoursesDeck = {
       { label: "I bosqich", text: "SI-agent bilan prototip" },
       { label: "Saralash", text: "Eng yaxshi loyihalar" },
       { label: "II bosqich", text: "3 yil muhandislik" },
-      { label: "Ishlab chiqarish", text: "Tayyor mahsulot" },
+      { label: "Ishlab chiqarish", text: "Tayyor mahsulot", note: "Fan · startap · Astana Hub" },
     ],
   },
   certificate: {
@@ -684,7 +684,7 @@ const ky: TwoCoursesDeck = {
     done: "Эмне жасалды",
     next: "Алдыда эмне бар",
     items: [
-      { title: "1-семестр", text: "4-курстун студенттери 36 сааттык окутуудан өттү. Дипломдук иштерине прототиптери бар.", impact: "Курска чейин студенттердин 95%ы ЖИ агенттик иштеп чыгуунун эмне экенин билишкен эмес. Азыр 100%ы аны үйрөнүштү." },
+      { title: "1-семестр", text: "4-курстун студенттери 36 сааттык окутуудан өттү — физика жана математика факультетинин 11 тобу. Дипломдук иштерине прототиптери бар.", impact: "Курска чейин студенттердин 95%ы ЖИ агенттик иштеп чыгууну билген эмес. Азыр 100%ы үйрөндү." },
       { title: "2-семестрден баштап", text: "Курсту сабак кестесине жана Платонуска киргизебиз. Прототиптерди практика учурунда апробациядан өткөрүшөт." },
       { title: "Кезекте", text: "Окутуучулар, бакалавриаттын 1-курсу, докторанттар, магистранттар жана университет кызматкерлери." },
     ],
@@ -807,7 +807,7 @@ const ky: TwoCoursesDeck = {
       { label: "I баскыч", text: "ЖИ-агент менен прототип" },
       { label: "Тандоо", text: "Мыкты долбоорлор" },
       { label: "II баскыч", text: "3 жыл инженерия" },
-      { label: "Продакшен", text: "Даяр продукт" },
+      { label: "Продакшен", text: "Даяр продукт", note: "Илим · стартап · Astana Hub" },
     ],
   },
   certificate: {

@@ -82,10 +82,10 @@ describe("Landing page copy", () => {
     expect(certificateKk.completed).toBe("Жасанды интеллект микробіліктілік курсының I кезеңін сәтті аяқтағанын растайды:");
   });
 
-  it("records the completed 36-hour training and the 95% to 100% result in step 01", () => {
+  it("records the completed 36-hour training, the 11 groups and the 95% to 100% result in step 01", () => {
     expect(twoCoursesDeck.ru.why.items[0]).toEqual({
       title: "1-й семестр",
-      text: "Студенты 4-го курса прошли обучение — 36 часов. К диплому у них есть прототипы.",
+      text: "Студенты 4-го курса прошли обучение — 36 часов. К диплому у них есть прототипы. Обучение прошли 11 групп факультета физики и математики.",
       impact: "До курса 95% студентов не знали, что такое ИИ-агентная разработка. Сейчас 100% научились ей.",
     });
   });
@@ -114,6 +114,7 @@ describe("Landing page copy", () => {
     expect(digits(why.items[0]?.text ?? "")).toContain("36");
     expect(digits(why.items[1]?.title ?? "")).toContain("2");
     expect(digits(why.items[0]?.text ?? "")).toContain("4");
+    expect(digits(why.items[0]?.text ?? "")).toContain("11");
     expect(digits(why.items[0]?.impact ?? "")).toEqual(expect.arrayContaining(["95", "100"]));
     expect(digits(why.items[2]?.text ?? "")).toContain("1");
     expect(digits(why.lead)).toContain("1");
@@ -124,5 +125,17 @@ describe("Landing page copy", () => {
       expect(why.items.map(item => item.impact)).not.toEqual(twoCoursesDeck.ru.why.items.map(item => item.impact));
       expect(why.lead).not.toBe(twoCoursesDeck.ru.why.lead);
     }
+  });
+
+  it("names science, startup and Astana Hub as where the product lands", () => {
+    const note = twoCoursesDeck.ru.path.steps[3]?.note ?? "";
+    expect(note).toBe("Наука · стартап · Астана Хаб");
+  });
+
+  it.each(locales)("%s: the production step carries its own landing note", (locale) => {
+    const note = twoCoursesDeck[locale].path.steps[3]?.note ?? "";
+    expect(note.split("·")).toHaveLength(3);
+    expect(note).toMatch(/Astana Hub|Астана Хаб/);
+    if (locale !== "ru") expect(note).not.toBe(twoCoursesDeck.ru.path.steps[3]?.note);
   });
 });

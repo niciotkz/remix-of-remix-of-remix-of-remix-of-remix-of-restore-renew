@@ -233,6 +233,7 @@ function slides(d: TwoCoursesDeck): ReactNode[] {
               {i === 1 ? <div className="presentation-path-selection-seal"><span><Trophy /></span><p><Check />{d.selection.steps[2]}</p></div> : <div className={cn("presentation-path-tools", i === 2 && "presentation-path-tools-four")}>
                 {tools.map(tool => <span className="presentation-path-tool" key={tool.name}><img src={tool.src} alt="" /><span>{tool.name}</span></span>)}
               </div>}
+              {s.note && <p className="presentation-path-note">{s.note}</p>}
             </article>;
           })}
         </div>

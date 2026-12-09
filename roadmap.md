@@ -34,6 +34,15 @@ about the merged slide the user meant to supply an image for, not a broken page.
       sentence; verified at 1280x900 and 535x472 that the phrase is gone, nothing clips and there are
       no page errors. Other «10 кредитов» places (landing cards, `/engineering` page) stay untouched.
 
+- [x] Slide 2 step 01: added «Обучение прошли 11 групп факультета физики и математики» to the
+      completed-training line in all five languages. The Kyrgyz card overflowed the slide footer, so
+      its text and impact lines were shortened to one line each; verified at 1280x900, 1125x700 and
+      714x554 that all five languages fit and no card crosses the footer.
+- [x] Slide 5 production card: added a landing note under the Cloudflare / GitHub / Vercel / Sentry
+      logos — «Наука · стартап · Астана Хаб» and its four translations — as a new optional `note`
+      field on the path step, rendered only when present; verified five languages at 1280x900,
+      1125x700 and 714x554 that the note shows in full and nothing overlaps the page footer.
+
 - [x] Transform the landing into an editorial course website; verified both course links, five languages, themes and 320–1440px screens.
 
 - [x] Improve `/presentation`: add the main topics of both stages, student/AI robot imagery,

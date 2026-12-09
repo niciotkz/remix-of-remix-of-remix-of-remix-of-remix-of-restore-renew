@@ -1310,10 +1310,19 @@
   height: 3.1cqw;
   object-fit: contain;
 }
+.presentation-path-note {
+  margin-top: 0.85cqw;
+  padding-top: 0.85cqw;
+  border-top: 1px solid var(--deck-line);
+  color: var(--deck-muted);
+  font-size: 0.95cqw;
+  font-weight: 650;
+  line-height: 1.25;
+  text-align: center;
+}
 .presentation-path-selection {
   background: var(--presentation-mint);
-}
-.presentation-path-selection-seal {
+}.presentation-path-selection-seal {
   display: flex;
   align-items: center;
   gap: 0.75cqw;
