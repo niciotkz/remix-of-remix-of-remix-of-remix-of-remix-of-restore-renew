@@ -1857,3 +1857,15 @@ html:has(.land-root) {
   .certificate-page > div { max-width: none !important; box-shadow: none !important; }
   .certificate-sheet { width: 297mm; height: 210mm; print-color-adjust: exact; }
 }
+
+.presentation-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8cqw; margin-top: 1cqw; }
+.presentation-stats > div { display: flex; flex-direction: column; padding: 0.8cqw 1cqw; border-radius: 0.6cqw; background: color-mix(in oklab, var(--deck-accent) 9%, transparent); }
+.presentation-stats b { font-size: 2.8cqw; line-height: 1; font-weight: 700; color: var(--deck-accent); white-space: nowrap; }
+.presentation-stats span { margin-top: 0.4cqw; font-size: 1.05cqw; line-height: 1.25; color: var(--deck-muted, var(--deck-ink)); }
+.presentation-shift { display: grid; gap: 0.7cqw; margin-top: 1cqw; }
+.presentation-shift > div { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.8cqw; align-items: baseline; }
+.presentation-shift b { font-size: 1.9cqw; line-height: 1; font-weight: 700; color: var(--deck-ink); }
+.presentation-shift > div:last-child b { color: var(--deck-accent); }
+.presentation-shift span { font-size: 1.05cqw; line-height: 1.25; color: var(--deck-ink); }
+.presentation-shift i { grid-column: 1 / -1; display: block; height: 0.5cqw; margin-top: 0.35cqw; border-radius: 1cqw; background: var(--deck-accent); }
+.presentation-shift i[data-tone="muted"] { background: color-mix(in oklab, var(--deck-ink) 30%, transparent); }

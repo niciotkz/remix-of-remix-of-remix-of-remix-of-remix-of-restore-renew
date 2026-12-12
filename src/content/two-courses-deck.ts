@@ -6,7 +6,7 @@ export type TwoCoursesDeck = {
   button: string;
   ui: { back: string; prev: string; next: string; fullscreen: string; of: string };
   cover: { kicker: string; title: string; subtitle: string; lead: string; stage1: string; stage2: string };
-  why: { kicker: string; title: string; lead: string; done: string; next: string; items: { title: string; text: string; impact?: string }[] };
+  why: { kicker: string; title: string; lead: string; done: string; next: string; items: { title: string; text: string; impact?: string }[]; stats: { value: string; label: string }[]; shift: { before: string; after: string } };
   stage1: { kicker: string; title: string; lead: string; facts: string[]; points: string[] };
   topics1: { kicker: string; title: string; groups: { title: string; items: string[] }[] };
   topics2: { kicker: string; title: string; groups: { title: string; items: string[] }[] };
@@ -34,6 +34,8 @@ const ru: TwoCoursesDeck = {
     title: "От обучения — к расписанию",
     lead: "В идеале студент делает прототип с 1-го курса и развивает его четыре года — до продакшена.",
     done: "Что уже сделано",
+    stats: [{ value: "36 ч", label: "обучения" }, { value: "11", label: "групп физмата" }],
+    shift: { before: "не знали ИИ-агентную разработку", after: "освоили её" },
     next: "Что дальше",
     items: [
       { title: "1-й семестр", text: "Студенты 4-го курса прошли обучение — 36 часов. К диплому у них есть прототипы. Обучение прошли 11 групп факультета физики и математики.", impact: "До курса 95% студентов не знали, что такое ИИ-агентная разработка. Сейчас 100% научились ей." },
@@ -196,6 +198,8 @@ const kk: TwoCoursesDeck = {
     title: "Оқытудан — сабақ кестесіне",
     lead: "Идеалда студент 1-курстан бастап прототип жасайды және оны төрт жыл бойы продакшенге дейін дамытады.",
     done: "Не істелді",
+    stats: [{ value: "36 сағ", label: "оқыту" }, { value: "11", label: "физмат тобы" }],
+    shift: { before: "ЖИ агенттік әзірлеуді білмеді", after: "меңгерді" },
     next: "Алда не бар",
     items: [
       { title: "1-семестр", text: "4-курс студенттері 36 сағаттық оқытудан өтті. Дипломдық жұмыстарына прототиптері бар. Физика және математика факультетінің 11 тобы оқытудан өтті.", impact: "Курсқа дейін студенттердің 95%-ы ЖИ агенттік әзірлеудің не екенін білмеді. Қазір 100%-ы оны меңгерді." },
@@ -358,6 +362,8 @@ const en: TwoCoursesDeck = {
     title: "From training to the timetable",
     lead: "Ideally, a student builds a prototype from year 1 and develops it for four years, all the way to production.",
     done: "What's done",
+    stats: [{ value: "36 h", label: "of training" }, { value: "11", label: "physics & maths groups" }],
+    shift: { before: "didn't know AI agentic development", after: "have learned it" },
     next: "What's next",
     items: [
       { title: "Semester 1", text: "4th-year students completed 36 hours of training. They have prototypes for their diploma projects. 11 groups from the Faculty of Physics and Mathematics completed the training.", impact: "Before the course, 95% of students did not know what AI agentic development was. Now 100% have learned it." },
@@ -520,6 +526,8 @@ const uz: TwoCoursesDeck = {
     title: "Oʻqitishdan — dars jadvaliga",
     lead: "Ideal holda talaba 1-kurstdan boshlab prototip yaratadi va uni toʻrt yil davomida ishlab chiqarishgacha yetkazadi.",
     done: "Nima qilindi",
+    stats: [{ value: "36 soat", label: "oʻqitish" }, { value: "11", label: "fizmat guruhi" }],
+    shift: { before: "SI agentli ishlab chiqishni bilmagan", after: "oʻrgandi" },
     next: "Bundan keyin nima",
     items: [
       { title: "1-semestr", text: "4-kurs talabalari 36 soatlik oʻqitishdan oʻtdi. Diplom ishlari uchun prototiplari bor. Fizika va matematika fakultetining 11 guruhi oʻqitishdan oʻtdi.", impact: "Kursdan oldin talabalarning 95% i SI agentli ishlab chiqish nima ekanini bilmagan. Hozir 100% i uni oʻrgangan." },
@@ -682,6 +690,8 @@ const ky: TwoCoursesDeck = {
     title: "Окутуудан — сабак кестесине",
     lead: "Идеалда студент 1-курстан тартып прототип түзөт жана аны төрт жыл бою продакшенге чейин өнүктүрөт.",
     done: "Эмне жасалды",
+    stats: [{ value: "36 саат", label: "окутуу" }, { value: "11", label: "физмат тобу" }],
+    shift: { before: "ЖИ агенттик иштеп чыгууну билген эмес", after: "үйрөндү" },
     next: "Алдыда эмне бар",
     items: [
       { title: "1-семестр", text: "4-курстун студенттери 36 сааттык окутуудан өттү — физика жана математика факультетинин 11 тобу. Дипломдук иштерине прототиптери бар.", impact: "Курска чейин студенттердин 95%ы ЖИ агенттик иштеп чыгууну билген эмес. Азыр 100%ы үйрөндү." },

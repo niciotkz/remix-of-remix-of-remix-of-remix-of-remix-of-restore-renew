@@ -116,8 +116,18 @@ function slides(d: TwoCoursesDeck): ReactNode[] {
               return <div key={item.title} className="presentation-panel presentation-reason">
                 <div className="flex items-center justify-between"><span className="presentation-number">0{n + 1}</span><Icon className="size-[2.4cqw] text-deck-accent" /></div>
                 <h3 className="presentation-card-title mt-[2cqw]">{item.title}</h3>
-                <p className="presentation-body mt-[1cqw]">{item.text}</p>
-                {item.impact && <p className="presentation-body presentation-reason-impact">{item.impact}</p>}
+                {n === 0 ? <>
+                  <div className="presentation-stats">
+                    {d.why.stats.map(st => <div key={st.label}><b>{st.value}</b><span>{st.label}</span></div>)}
+                  </div>
+                  <div className="presentation-shift">
+                    <div><b>95%</b><span>{d.why.shift.before}</span><i style={{ width: "95%" }} data-tone="muted" /></div>
+                    <div><b>100%</b><span>{d.why.shift.after}</span><i style={{ width: "100%" }} /></div>
+                  </div>
+                </> : <>
+                  <p className="presentation-body mt-[1cqw]">{item.text}</p>
+                  {item.impact && <p className="presentation-body presentation-reason-impact">{item.impact}</p>}
+                </>}
               </div>;
             })}
           </div>
